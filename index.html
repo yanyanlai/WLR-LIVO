@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="SmartPNT-WLR, a multisensor dataset and odometry benchmark for wheel-legged robots.">
+  <title>SmartPNT-WLR | Dataset and WLR-LIVO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top">SmartPNT-WLR</a>
+      <nav aria-label="Sections">
+        <a href="#dataset">Dataset</a>
+        <a href="#routes">Routes</a>
+        <a href="#method">Method</a>
+        <a href="#benchmark">Benchmark</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <header class="hero shell">
+      <h1><span>SmartPNT-WLR</span><small>A Diverse-Scenario Multisensor Dataset and Robust Localization with Constraints from Leg Kinematics and Wheel Speeds for Wheel-Legged Robots</small></h1>
+      <div class="project-links">
+        <a class="button" data-github href="https://github.com/yanyanlai/WL-FAST-LIVO2" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="button" data-video aria-disabled="true">YouTube</a>
+        <a class="button primary" href="#routes">Dataset ↓</a>
+      </div>
+      <p class="authors">Yanlai Yan<sup>1,2</sup>, Feng Zhu<sup>1,*</sup>, Jiarui Lv<sup>1</sup>, Haitao Yu<sup>1</sup>, Zhichao Tian<sup>1</sup>, Kaihong Chen<sup>1</sup>, Xiaohong Zhang<sup>1,2</sup></p>
+      <p class="affiliations"><sup>1</sup> School of Geodesy and Geomatics, Wuhan University<br><sup>2</sup> Chinese Antarctic Center of Surveying and Mapping, Wuhan University<br><span>* Corresponding author</span></p>
+    </header>
+    <section class="section shell" id="dataset">
+      <h2>Dataset overview</h2>
+      <p class="intro">SmartPNT-WLR records 17 mobile mapping surveys on a LYNX M20 Pro, spanning streets, squares, grassland, woodland, mountain paths, buildings and underground parking facilities. The dataset combines laser scans, fisheye images, IMU measurements, raw rover and base-station GNSS observations, and telemetry from all twelve leg joints and four driven wheels. An independent CHCNAV RS30 survey provides a georeferenced LAS map for each route.</p>
+      <dl class="metrics">
+        <div><dt>Survey routes</dt><dd>17</dd><small>13 outdoor · 4 indoor</small></div>
+        <div><dt>Reference trajectories</dt><dd>12.54 km</dd><small>Across all routes</small></div>
+        <div><dt>Reference rate</dt><dd>200 Hz</dd><small>Position and attitude</small></div>
+        <div><dt>Motor telemetry</dt><dd>16</dd><small>12 leg joints · 4 wheels</small></div>
+      </dl>
+      <figure class="paper-figure">
+        <a href="assets/figure-1.webp" target="_blank" rel="noopener"><img width="1800" height="1785" src="assets/figure-1.webp" alt="LYNX M20 Pro survey platform and instruments, joint axes, and examples of the mapping measurements" fetchpriority="high"></a>
+        <figcaption><b>Figure 1.</b> Survey platform, wheel-leg joint axes, and examples of the recorded scene measurements.</figcaption>
+      </figure>
+
+      <h3>Comparison with existing datasets</h3>
+      <div class="table-wrap wide comparison-table" tabindex="0" role="region" aria-label="Comparison of dataset measurements and survey products">
+  <table><caption>Table 1. Comparison of dataset measurements and survey products</caption>
+    <thead><tr><th scope="col">Collection</th><th scope="col">Platform</th><th scope="col">LiDAR</th><th scope="col">Image</th><th scope="col">IMU</th><th scope="col">Leg joints</th><th scope="col">Wheel encoder</th><th scope="col">Motor effort</th><th scope="col">Raw rover GNSS</th><th scope="col">Raw base GNSS</th><th scope="col">Site scan</th><th scope="col">Setting and trajectory reference</th></tr></thead>
+    <tbody>
+          <tr><th scope="row">KITTI raw</th><td>Road vehicles and wheeled ground robots</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>×</td><td>–</td><td>×</td><td>×</td><td>×</td><td>Road scenes. OXTS navigation.</td></tr>
+          <tr><th scope="row">NCLT</th><td>Road vehicles and wheeled ground robots</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>–</td><td>×</td><td>×</td><td>×</td><td>Campus. SLAM graph and odometry.</td></tr>
+          <tr><th scope="row">Boreas</th><td>Road vehicles and wheeled ground robots</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>–</td><td>×</td><td>×</td><td>×</td><td>Multi-season roads. GNSS/SINS and wheel encoder.</td></tr>
+          <tr><th scope="row">UrbanNav</th><td>Road vehicles and wheeled ground robots</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>×</td><td>–</td><td>✓</td><td>✓</td><td>×</td><td>Street canyons. Integrated navigation.</td></tr>
+          <tr><th scope="row">HeLiPR</th><td>Road vehicles and wheeled ground robots</td><td>✓</td><td>×</td><td>✓</td><td>–</td><td>×</td><td>–</td><td>×</td><td>×</td><td>×</td><td>Roads and campus. Per-LiDAR navigation poses.</td></tr>
+          <tr><th scope="row">M2DGR</th><td>Road vehicles and wheeled ground robots</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>×</td><td>–</td><td>✓</td><td>×</td><td>×</td><td>Streets, rooms, lifts. RTK/INS, prism or motion capture.</td></tr>
+          <tr><th scope="row">GREAT</th><td>Road vehicles and wheeled ground robots</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>×</td><td>–</td><td>✓</td><td>×</td><td>×</td><td>Campus and roads. GNSS/SINS. Campus rover files are public.</td></tr>
+          <tr><th scope="row">SmartPNT-MSF</th><td>Road vehicles and wheeled ground robots</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>×</td><td>–</td><td>✓</td><td>✓</td><td>×</td><td>Campus and roads. GNSS/SINS.</td></tr>
+          <tr><th scope="row">i2Nav-Robot</th><td>Road vehicles and wheeled ground robots</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td><td>–</td><td>×</td><td>×</td><td>×</td><td>Indoor and outdoor. GNSS/SINS or map-aided INS.</td></tr>
+          <tr><th scope="row">Newer College</th><td>Handheld and mixed survey platforms</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>×</td><td>×</td><td>✓</td><td>Buildings and parkland. Registration to BLK360 scans.</td></tr>
+          <tr><th scope="row">Hilti–Oxford 2022</th><td>Handheld and mixed survey platforms</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>×</td><td>×</td><td>✓</td><td>Building site and theatre. Surveyed control and selected dense tracks.</td></tr>
+          <tr><th scope="row">GEODE</th><td>Handheld and mixed survey platforms</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>×</td><td>–</td><td>×</td><td>×</td><td>✓</td><td>Tunnels, stairs, roads, waterways. GNSS/SINS, prism or motion capture.</td></tr>
+          <tr><th scope="row">CERBERUS finals</th><td>Walking quadrupeds</td><td>✓</td><td>✓</td><td>✓</td><td>×</td><td>–</td><td>×</td><td>×</td><td>×</td><td>✓</td><td>Underground. Registration to the competition survey.</td></tr>
+          <tr><th scope="row">DiTer</th><td>Walking quadrupeds</td><td>✓</td><td>✓</td><td>✓</td><td>×</td><td>–</td><td>×</td><td>×</td><td>×</td><td>×</td><td>Sand, vegetation and slopes. LiDAR–inertial SLAM.</td></tr>
+          <tr><th scope="row">FusionPortableV2 A1</th><td>Walking quadrupeds</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>L</td><td>×</td><td>×</td><td>✓</td><td>Grass and garage. Prism tracking on grass.</td></tr>
+          <tr><th scope="row">GrandTour</th><td>Walking quadrupeds</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>L</td><td>×</td><td>×</td><td>×</td><td>Buildings, city, Alps. GNSS/SINS, prism or fused trajectory.</td></tr>
+          <tr><th scope="row">QuadSLAM</th><td>Walking quadrupeds</td><td>✓</td><td>×</td><td>✓</td><td>✓</td><td>–</td><td>L</td><td>×</td><td>×</td><td>×</td><td>Campus and stairs. TS60 prism tracking.</td></tr>
+          <tr class="emphasis"><th scope="row">SmartPNT-WLR</th><td>Wheel-legged quadrupeds</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>LW</td><td>✓</td><td>✓</td><td>✓</td><td>Roads, slopes, woodland, garages and stairs. GNSS/SINS or map-aided INS.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p class="note">✓ Provided for at least one sequence. × Unavailable in the named public release. – Inapplicable to the platform. L and LW denote complete effort channels for the legs and for the legs and wheels, respectively.</p>
+    </section>
+
+    <section class="section shell" id="routes">
+      <h2>Survey routes and downloads</h2>
+      <p class="intro">Select a route on the AMap basemap or in the catalogue. The map displays horizontal projections of the absolute reference trajectories, including the indoor routes.</p>
+      <div class="map-card">
+        <div class="map-toolbar">
+          <label for="route-select">Route <select id="route-select"><option value="">All routes</option></select></label>
+          <button type="button" id="show-all">Fit all routes</button>
+        </div>
+        <div class="map-viewport">
+          <div id="amap" aria-label="AMap survey route map"></div>
+          <div id="route-preview" aria-label="Reference trajectory overview"></div>
+          <p id="map-status" role="status">Loading AMap…</p>
+        </div>
+        <div class="map-caption">
+          <span class="route-swatch" id="selected-swatch" aria-hidden="true" hidden></span>
+          <strong id="selected-route" aria-live="polite">All 17 routes</strong>
+        </div>
+      </div>
+      <div class="catalog-controls">
+        <div class="filters" role="group" aria-label="Filter by environment">
+          <button type="button" data-filter="All" aria-pressed="true">All</button>
+          <button type="button" data-filter="Outdoor" aria-pressed="false">Outdoor</button>
+          <button type="button" data-filter="Indoor" aria-pressed="false">Indoor</button>
+        </div>
+        <label class="search">Find a route <input id="route-search" type="search" placeholder="e.g. Mountain"></label>
+      </div>
+      <div id="route-catalog"></div>
+      <p class="note">Dashes mark download links awaiting release.</p>
+    </section>
+
+    <section class="section shell" id="measurements">
+      <h2>Sensor streams and survey files</h2>
+      <p class="intro">The original recordings comprise 63 ROS 1 bags and 17 ROS 2 SQLite recordings. One time-aligned ROS 1 bag per route contains all 17 MetaCam and robot topics. The tables list the median recording rates across routes. Sensor extrinsics and camera calibration accompany the recordings.</p>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="MetaCam topics in the aligned ROS 1 bags">
+  <table><caption>Table 2. MetaCam topics in the aligned ROS 1 bags</caption>
+    <thead><tr><th scope="col">Topic</th><th scope="col">ROS 1 message type</th><th scope="col">Hz</th><th scope="col">Measurement</th></tr></thead>
+    <tbody>
+          <tr><th scope="row">/livox/lidar</th><td><code>sensor_msgs/PointCloud2</code></td><td>10.0</td><td>MID-360 returns. Each point carries Cartesian coordinates (m), intensity, a Livox tag, line index and an absolute firing timestamp (double, ns).</td></tr>
+          <tr><th scope="row">/livox/imu</th><td><code>sensor_msgs/Imu</code></td><td>200.0</td><td>Angular rate (rad/s) and specific force (g). The orientation field does not supply a usable attitude. Convert specific force to m/s² for estimators that use SI units.</td></tr>
+          <tr><th scope="row">/camera/left/jpeg</th><td><code>sensor_msgs/CompressedImage</code></td><td>10.0</td><td>Left fisheye image at 380×504 pixels, stored as a JPEG with a timestamp.</td></tr>
+          <tr><th scope="row">/camera/right/jpeg</th><td><code>sensor_msgs/CompressedImage</code></td><td>10.0</td><td>Right fisheye JPEG at the same recorded resolution. This is the image stream used in the odometry comparisons.</td></tr>
+          <tr><th scope="row">/rtk/gnss_soln</th><td><code>sensor_msgs/NavSatFix</code></td><td>10.0</td><td>Receiver position in WGS 84 (latitude and longitude in degrees, altitude in m), fix status and position-covariance fields.</td></tr>
+          <tr><th scope="row">/rtk/raw_obs</th><td><code>rtk_board_driver/UnicoreRawObsMsg</code></td><td>10.0</td><td>Per-signal satellite identifier, pseudorange (m), carrier phase (cycles), Doppler (Hz), carrier-to-noise density (dB-Hz), lock duration (s), tracking flags and code/phase uncertainties. Header fields distinguish receiver GNSS time from local time (ns).</td></tr>
+    </tbody>
+  </table>
+</div>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="Robot topics in the aligned ROS 1 bags">
+  <table><caption>Table 3. Robot topics in the aligned ROS 1 bags</caption>
+    <thead><tr><th scope="col">Topic</th><th scope="col">ROS 1 message type</th><th scope="col">Hz</th><th scope="col">Measurement</th></tr></thead>
+    <tbody>
+          <tr><th scope="row">/LIDAR/POINTS</th><td><code>sensor_msgs/PointCloud2</code></td><td>8.4</td><td>Front scanner. Each return carries x,y,z (m), intensity, ring number and absolute firing time (double, s).</td></tr>
+          <tr><th scope="row">/LIDAR/POINTS2</th><td><code>sensor_msgs/PointCloud2</code></td><td>8.4</td><td>Rear scanner with the same point fields. The front and rear views are acquired at distinct times.</td></tr>
+          <tr><th scope="row">/LIDAR/IMU201</th><td><code>sensor_msgs/Imu</code></td><td>166.3</td><td>Scanner IMU stream 201. Three-axis angular rate and acceleration, with the standard orientation and covariance slots.</td></tr>
+          <tr><th scope="row">/LIDAR/IMU202</th><td><code>sensor_msgs/Imu</code></td><td>166.5</td><td>Scanner IMU stream 202 with the same schema. Repeated or nonmonotone sensor stamps can occur in the scanner IMU streams.</td></tr>
+          <tr><th scope="row">/IMU</th><td><code>sensor_msgs/Imu</code></td><td>107.8</td><td>Chassis angular rate (rad/s) and acceleration (m/s²). The angular rates of this stream and the MID-360 IMU are used to align the loggers.</td></tr>
+          <tr><th scope="row">/JOINTS_DATA</th><td><code>drdds/JointsData</code></td><td>107.8</td><td>Each motor reports its name, identifier, status word, angle (rad), angular rate (rad/s), torque, and motor and driver temperatures. The packet header contains a frame number and a device timestamp.</td></tr>
+          <tr><th scope="row">/JOINTS_DATA_10HZ</th><td><code>drdds/JointsData</code></td><td>8.3</td><td>Lower-rate stream with the same 16-element structure. The topic name denotes its nominal rate.</td></tr>
+          <tr><th scope="row">/MOTION_INFO</th><td><code>drdds/MotionInfo</code></td><td>14.9</td><td>Robot-reported longitudinal, lateral and yaw velocities, body height, motion and gait states, payload and remaining range.</td></tr>
+          <tr><th scope="row">/ODOM</th><td><code>nav_msgs/Odometry</code></td><td>8.4</td><td>Robot&#x27;s own odometry estimate. The message contains pose, twist, parent and child frames and covariance fields.</td></tr>
+          <tr><th scope="row">/GPS</th><td><code>drdds/NavSat</code></td><td>2.0</td><td>Robot-reported latitude, longitude, altitude, speed, course, fix quality, satellite counts and dilution-of-precision fields.</td></tr>
+          <tr><th scope="row">/tf</th><td><code>tf2_msgs/TFMessage</code></td><td>8.3</td><td>Stamped parent-to-child frame transforms containing a translation and rotation quaternion.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="Survey products outside the merged ROS bags">
+  <table><caption>Table 4. Survey products outside the merged ROS bags</caption>
+    <thead><tr><th scope="col">Instrument or product</th><th scope="col">File and coverage</th><th scope="col">Information available for reuse</th></tr></thead>
+    <tbody>
+          <tr><th scope="row">CPT7 rover</th><td>OEM7 binary .LOG, 17 routes</td><td>RANGECMP at 1 Hz carries raw channel observations, including code, carrier, Doppler and lock information. INSPVAX at 1 Hz provides the receiver&#x27;s onboard position, velocity, attitude, status and uncertainty fields.</td></tr>
+          <tr><th scope="row">HG4930 inside CPT7</th><td>RAWIMUSX in the same logs, 17 routes</td><td>Time-tagged three-axis delta-angle and delta-velocity counts at 100 Hz, instrument type and status. The IMU-specific scale factors are required when decoding the binary increments.</td></tr>
+          <tr><th scope="row">Navigation conversion</th><td>Rover O and N files, 17 routes</td><td>The released O and N files provide rover observation and navigation data for GNSS/SINS processing.</td></tr>
+          <tr><th scope="row">GNSS base station</th><td>Daily ZIP with RINEX 3.04 observation and navigation files, 17 routes</td><td>Mixed-system observation epochs, station metadata and broadcast satellite ephemerides. The reference station is identified in the file header. Files from routes on one day can refer to the same station session.</td></tr>
+          <tr><th scope="row">RS30 field survey</th><td>Survey project and scan packets (.pcap), 17 routes</td><td>Raw handheld observations from a separate traverse of each route. The survey projects support map generation, scan matching and map-based localization.</td></tr>
+          <tr><th scope="row">RS30 map product</th><td>Georeferenced LAS per route</td><td>Independent 3-D geometry for scan matching and map-based localization and comparison of reconstructed surfaces. The four maps used to construct the indoor references contain 960.62 million points in total.</td></tr>
+          <tr><th scope="row">Reference output</th><td>Position and attitude files, 17 routes</td><td>POSMind position and attitude trajectories at 200 Hz.</td></tr>
+    </tbody>
+  </table>
+</div>
+      <h3>Reference trajectories</h3>
+      <p>Outdoor reference trajectories use tightly coupled GNSS/SINS and bidirectional smoothing. Indoors, the two onboard 96-channel LiDARs are matched against the independent RS30 map. The scan-to-map positions and HG4930 IMU data are loosely coupled and smoothed in both directions. The reference output contains position and attitude at 200 Hz.</p>
+      <figure class="paper-figure">
+        <a href="assets/figure-3.webp" target="_blank" rel="noopener"><img width="1800" height="1262" src="assets/figure-3.webp" alt="Outdoor GNSS/SINS and indoor scan-to-map reference processing workflows" loading="lazy"></a>
+        <figcaption><b>Figure 3.</b> Outdoor and indoor reference trajectory workflows.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section shell" id="method">
+      <h2>WLR-LIVO</h2>
+      <p class="intro">The benchmark revealed displacement errors after touchdown and vertical drift on a multilevel route. WLR-LIVO extends FAST-LIVO2 with wheel-leg measurements to constrain the motion of the MID-360 IMU. Wheel speeds and leg kinematics give a velocity estimate for each candidate contact. Motor effort and agreement among those estimates identify the supporting wheels.</p>
+      <figure class="paper-figure">
+        <a href="assets/figure-4.webp" target="_blank" rel="noopener"><img width="1800" height="919" src="assets/figure-4.webp" alt="Rolling, stepping, and touchdown constraints in the WLR-LIVO estimation pipeline" loading="lazy"></a>
+        <figcaption><b>Figure 4.</b> Wheel-ground contact in WLR-LIVO. The supported-wheel velocity informs rolling observations, stepping propagation, and touchdown correction within the same estimator.</figcaption>
+      </figure>
+      <dl class="method-list">
+        <div><dt>Rolling</dt><dd>Persistent support supplies directional velocity observations and, when wheel geometry permits, a yaw-rate observation. A stationary interval supplies a zero angular rate observation.</dd></div>
+        <div><dt>Stepping</dt><dd>The supported wheels define an admissible velocity set. Propagation velocities outside the set are projected onto its boundary.</dd></div>
+        <div><dt>Touchdown</dt><dd>Wheel-supported velocities around an impact and the measured inertial increment constrain the missing increment when accelerometer readings clip.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section shell" id="benchmark">
+      <h2>Odometry benchmark</h2>
+      <p class="intro">WLR-LIVO lowers route-mean translational ATE from 5.796 m to 1.651 m, a 71.5% reduction relative to FAST-LIVO2. It improves 11 of 17 routes. After excluding the two routes with the largest gains, mean ATE still decreases by 13.1% across the remaining 15 routes.</p>
+      <div class="table-wrap wide benchmark-table" tabindex="0" role="region" aria-label="Translational ATE (m) by route">
+  <table><caption>Table 8. Translational ATE (m) by route</caption>
+    <thead><tr><th scope="col">Route</th><th scope="col">VINS-Mono</th><th scope="col">LIO-SAM</th><th scope="col">R3LIVE</th><th scope="col">LVI-SAM</th><th scope="col">Leg-KILO 2.0</th><th scope="col">FAST-LIVO2</th><th scope="col">WLR-LIVO</th></tr></thead>
+    <tbody>
+          <tr><th scope="row">Basketball Court</th><td>Failed</td><td>0.563</td><td>33.934</td><td>139.511</td><td>0.529</td><td>4.376</td><td>4.155</td></tr>
+          <tr><th scope="row">Building 01 (indoor)</th><td>Failed</td><td>Failed</td><td>Failed</td><td>Failed</td><td>Failed</td><td>34.976</td><td>7.849</td></tr>
+          <tr><th scope="row">Building 02 (indoor)</th><td>Failed</td><td>Failed</td><td>57.552</td><td>Failed</td><td>Failed</td><td>0.207</td><td>0.208</td></tr>
+          <tr><th scope="row">Grassland</th><td>Failed</td><td>0.163</td><td>56.613</td><td>Failed</td><td>Failed</td><td>0.181</td><td>0.184</td></tr>
+          <tr><th scope="row">Jungle</th><td>Failed</td><td>Failed</td><td>0.451</td><td>Failed</td><td>Failed</td><td>3.478</td><td>1.148</td></tr>
+          <tr><th scope="row">Lake</th><td>Failed</td><td>1.002</td><td>31.566</td><td>75.772</td><td>Failed</td><td>0.908</td><td>0.912</td></tr>
+          <tr><th scope="row">Mountain 01</th><td>Failed</td><td>0.193</td><td>76.206</td><td>Failed</td><td>Failed</td><td>0.099</td><td>0.104</td></tr>
+          <tr><th scope="row">Mountain 02</th><td>Failed</td><td>5.673</td><td>3.164</td><td>Failed</td><td>Failed</td><td>2.252</td><td>2.173</td></tr>
+          <tr><th scope="row">Playground</th><td>Failed</td><td>2.319</td><td>2.367</td><td>Failed</td><td>2.382</td><td>1.828</td><td>1.871</td></tr>
+          <tr><th scope="row">Square 01</th><td>Failed</td><td>Failed</td><td>2.011</td><td>82.235</td><td>69.060</td><td>0.229</td><td>0.227</td></tr>
+          <tr><th scope="row">Square 02</th><td>Failed</td><td>Failed</td><td>50.618</td><td>84.963</td><td>8.770</td><td>42.291</td><td>1.730</td></tr>
+          <tr><th scope="row">Street 01</th><td>Failed</td><td>2.297</td><td>3.426</td><td>108.547</td><td>2.247</td><td>2.221</td><td>2.220</td></tr>
+          <tr><th scope="row">Street 02</th><td>Failed</td><td>2.192</td><td>2.482</td><td>Failed</td><td>1.076</td><td>0.746</td><td>0.691</td></tr>
+          <tr><th scope="row">Street 03</th><td>Failed</td><td>1.601</td><td>1.715</td><td>Failed</td><td>1.732</td><td>1.611</td><td>1.595</td></tr>
+          <tr><th scope="row">Street 04</th><td>Failed</td><td>2.101</td><td>0.678</td><td>Failed</td><td>0.781</td><td>0.829</td><td>0.792</td></tr>
+          <tr><th scope="row">UndergroundParking 01 (indoor)</th><td>41.775</td><td>1.035</td><td>1.513</td><td>10.898</td><td>1.242</td><td>1.453</td><td>1.354</td></tr>
+          <tr><th scope="row">UndergroundParking 02 (indoor)</th><td>Failed</td><td>0.792</td><td>0.573</td><td>5.069</td><td>0.698</td><td>0.848</td><td>0.856</td></tr>
+          <tr class="emphasis"><th scope="row">Scored routes</th><td>1</td><td>12</td><td>16</td><td>7</td><td>10</td><td>17</td><td>17</td></tr>
+          <tr class="emphasis"><th scope="row">RMS (m)</th><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>13.425</td><td>2.468</td></tr>
+    </tbody>
+  </table>
+</div>
+      <p class="note">Failed indicates insufficient coverage, an incomplete run, or a reset or gross-motion flag. RMS is computed over the 17 route ATEs and is reported only for complete columns.</p>
+      <figure class="paper-figure">
+        <a href="assets/figure-8.webp" target="_blank" rel="noopener"><img width="1800" height="1340" src="assets/figure-8.webp" alt="Paired per-route ATE bars for FAST-LIVO2 and WLR-LIVO with relative improvement for 17 routes" loading="lazy"></a>
+        <figcaption><b>Figure 8.</b> Per-route translational ATE and relative improvement. Positive percentages indicate lower ATE with WLR-LIVO.</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer class="shell footer"><span>SmartPNT-WLR · Wuhan University</span><a href="#top">Back to top ↑</a></footer>
+  <script src="config.js"></script>
+  <script src="routes.js"></script>
+  <script src="assets/tracks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
