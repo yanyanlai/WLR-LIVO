@@ -1,5 +1,5 @@
 window.SITE_CONFIG = {
-  githubUrl: "https://github.com/yanyanlai/WL-FAST-LIVO2",
+  githubUrl: "https://github.com/yanyanlai/WLR-LIVO",
   youtubeUrl: "",
-  amap: { key: "", serviceHost: "" }
+  amap: { key: "31bf811bdafe2d1653e7856673953349", serviceHost: "" }
 };
