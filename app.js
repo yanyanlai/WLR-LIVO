@@ -43,10 +43,10 @@
     }[char]));
   }
 
-  function download(url, provider, name) {
+  function download(url, provider, name, label) {
     if (!url) return '<span aria-label="Download pending">—</span>';
     return '<a target="_blank" rel="noopener" href="' + html(url) + '" aria-label="' +
-      html('Download ' + name + ' from ' + provider) + '">Download ↗</a>';
+      html('Download ' + name + ' from ' + provider) + '">' + html(label) + '</a>';
   }
 
   function renderCatalogue() {
@@ -59,8 +59,9 @@
       '<span class="route-swatch" aria-hidden="true" style="--route-color:' + route.color + '"></span>' + html(route.name) + '</button></th>' +
       '<td>' + route.setting + '</td><td>' + route.duration + '</td><td>' + route.distance.toFixed(1) +
       '</td><td>' + route.relief.toFixed(1) + '</td><td class="download-cell">' +
-      download(route.baiduUrl, 'Baidu Netdisk', route.name) + '</td><td class="download-cell">' +
-      download(route.googleDriveUrl, 'Google Drive', route.name) + '</td></tr>'
+      download(route.baiduUrl || config.baiduUrl, 'Baidu Netdisk', route.name, 'link') +
+      '</td><td class="download-cell">' +
+      download(route.googleDriveUrl, 'Google Drive', route.name, 'Download ↗') + '</td></tr>'
     ).join('');
     catalog.innerHTML = '<div class="table-wrap wide" tabindex="0" role="region" aria-label="Survey route catalogue">' +
       '<table><caption>Table 5. Survey routes (' + matches.length + '/17)</caption>' +

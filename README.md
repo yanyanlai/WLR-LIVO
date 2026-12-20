@@ -11,5 +11,5 @@ Open index.html to preview the static site. For AMap, serve the directory over H
 ## Release links and figures
 
 - Set youtubeUrl in config.js to activate the YouTube button.
-- Set baiduUrl and googleDriveUrl for each sequence in routes.js.
+- Set the shared Baidu Netdisk URL in config.js. Set baiduUrl in routes.js to override it for an individual route, or set googleDriveUrl to add a Google Drive link.
 - The dataset and benchmark tables use the current single-column manuscript. The figures in assets are web exports of the manuscript's figures 1, 3, 4, and 8.
